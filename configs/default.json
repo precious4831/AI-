@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "experiment": {
+    "name": "phase1_affine_baseline",
+    "seed": 42,
+    "deterministic": true,
+    "output_dir": "outputs/phase1_affine_baseline"
+  },
+  "data": {
+    "manifest": "data/manifest.jsonl",
+    "image_size_hw": [
+      512,
+      512
+    ],
+    "channels": 1,
+    "dtype": "float32",
+    "value_range": [
+      0.0,
+      1.0
+    ],
+    "split_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "split_unit": "wafer_id",
+    "pixel_size_mm": null
+  },
+  "geometry": {
+    "transform_type": "affine",
+    "matrix_direction": "moving_to_reference",
+    "coordinate_order": "xy",
+    "pixel_origin": "top_left_pixel_center",
+    "rotation_deg": [
+      -5.0,
+      5.0
+    ],
+    "translation_px": [
+      -20.0,
+      20.0
+    ],
+    "scale": [
+      0.95,
+      1.05
+    ],
+    "shear_deg": [
+      -2.0,
+      2.0
+    ],
+    "synthetic_wafer_radius_px": 240.0
+  },
+  "resnet": {
+    "backbone": "resnet18",
+    "pretrained": false,
+    "input_channels": 2,
+    "output_parameters": 6,
+    "parameterization": "normalized_forward_affine_2x3_row_major",
+    "identity_parameters": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "align_corners": true,
+    "batch_size": 16,
+    "epochs": 50,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "num_workers": 0,
+    "device": "auto"
+  },
+  "ecc": {
+    "motion_model": "affine",
+    "max_iterations": 100,
+    "epsilon": 1e-06,
+    "gaussian_filter_size": 5,
+    "failure_policy": "return_initial_with_failure_status"
+  },
+  "correction": {
+    "interpolation": "bilinear",
+    "border_mode": "constant",
+    "border_value": 0.0,
+    "output_frame": "reference"
+  },
+  "evaluation": {
+    "image_metrics": [
+      "mae",
+      "rmse",
+      "ssim"
+    ],
+    "geometry_metrics": [
+      "landmark_tre_px"
+    ],
+    "timing": {
+      "warmup": 10,
+      "repeats": 30
+    },
+    "methods": [
+      "identity",
+      "resnet",
+      "ecc_identity",
+      "resnet_ecc"
+    ]
+  },
+  "mechanics": {
+    "enabled": false,
+    "owner": null,
+    "method": null,
+    "units": {
+      "length": "mm",
+      "displacement": "mm",
+      "stress": "MPa"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# 建议 Python 3.11；首次安装后在实验产物中保存 pip freeze。
+# CUDA 版 PyTorch 请按官方安装说明选择对应 torch/torchvision 组合。
+numpy>=1.26,<3
+scipy>=1.11,<2
+opencv-python-headless>=4.8,<5
+torch>=2.2,<3
+torchvision>=0.17,<1
+Pillow>=10,<13
+matplotlib>=3.8,<4
+pytest>=8,<10
