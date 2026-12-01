@@ -102,7 +102,12 @@
       "resnet",
       "ecc_identity",
       "resnet_ecc"
-    ]
+    ],
+    "ssim": {
+      "window_size": 7,
+      "data_range": 1.0
+    },
+    "std_ddof": 0
   },
   "mechanics": {
     "enabled": false,

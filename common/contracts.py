@@ -46,6 +46,9 @@ class RegistrationSample:
     moving: np.ndarray  # H×W, float32, [0,1]
     ground_truth: np.ndarray | None = None  # 像素坐标下 moving→reference
     valid_mask: np.ndarray | None = None  # 参考帧 H×W, bool；真实重叠有效区
+    landmarks_moving_xy: np.ndarray | None = None  # K×2, float64
+    landmarks_reference_xy: np.ndarray | None = None  # K×2, float64，与 moving 一一对应
+    pixel_size_mm: float | None = None  # 未标定时必须为 None
 
 
 @dataclass(frozen=True)
